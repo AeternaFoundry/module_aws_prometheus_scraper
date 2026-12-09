@@ -26,6 +26,10 @@ Optional:
         - vpc (optional, block):
             - security_group_ids (required)
             - subnet_ids (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -61,6 +65,11 @@ EOT
         subnet_ids         = set(string)
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
